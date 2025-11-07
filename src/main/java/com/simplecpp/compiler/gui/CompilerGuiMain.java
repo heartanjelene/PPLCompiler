@@ -10,6 +10,7 @@ import com.simplecpp.compiler.util.Diagnostics;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
+import javax.swing.border.CompoundBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.io.IOException;
@@ -48,45 +49,77 @@ public class CompilerGuiMain {
         // Main container with padding
         JPanel mainPanel = new JPanel(new BorderLayout());
         mainPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
-        mainPanel.setBackground(new Color(245, 245, 245));
+        mainPanel.setBackground(new Color(255, 240, 245));
+
+        // Header with label
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBackground(new Color(255, 182, 193));
+        headerPanel.setBorder(new CompoundBorder(
+            BorderFactory.createMatteBorder(0, 0, 2, 0, new Color(199, 21, 133)),
+            new EmptyBorder(15, 20, 15, 20)
+        ));
+        
+        JLabel headerLabel = new JLabel("Mini C++ Compiler");
+        headerLabel.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 24));
+        headerLabel.setForeground(new Color(139, 0, 139));
+        headerLabel.setHorizontalAlignment(SwingConstants.LEFT);
+        headerPanel.add(headerLabel, BorderLayout.WEST);
+        
+        mainPanel.add(headerPanel, BorderLayout.NORTH);
 
         // Left: code editor panel
         JPanel codePanel = new JPanel(new BorderLayout());
         codePanel.setBorder(new TitledBorder(
-            BorderFactory.createLineBorder(new Color(200, 200, 200), 1),
+            BorderFactory.createLineBorder(new Color(255, 182, 193), 2),
             "Source Code",
             TitledBorder.LEFT,
             TitledBorder.TOP,
             new Font(Font.SANS_SERIF, Font.BOLD, 13),
-            new Color(60, 60, 60)
+            new Color(199, 21, 133)
         ));
-        codePanel.setBackground(Color.WHITE);
+        codePanel.setBackground(new Color(255, 250, 250));
 
         JTextArea codeArea = new JTextArea();
         codeArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
         codeArea.setLineWrap(false);
         codeArea.setTabSize(4);
         codeArea.setBorder(new EmptyBorder(8, 8, 8, 8));
-        codeArea.setBackground(new Color(255, 255, 255));
+        codeArea.setBackground(new Color(255, 248, 250));
         codeArea.setForeground(new Color(30, 30, 30));
-        codeArea.setCaretColor(new Color(0, 120, 215));
+        codeArea.setCaretColor(new Color(255, 20, 147));
+        codeArea.setSelectionColor(new Color(255, 182, 193));
+        codeArea.setSelectedTextColor(new Color(139, 0, 139));
 
         JScrollPane codeScroll = new JScrollPane(codeArea);
         codeScroll.setBorder(BorderFactory.createEmptyBorder());
-        codeScroll.setBackground(Color.WHITE);
+        codeScroll.setBackground(new Color(255, 250, 250));
+        codeScroll.getVerticalScrollBar().setUI(new javax.swing.plaf.basic.BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = new Color(255, 182, 193);
+                this.trackColor = new Color(255, 240, 245);
+            }
+        });
+        codeScroll.getHorizontalScrollBar().setUI(new javax.swing.plaf.basic.BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = new Color(255, 182, 193);
+                this.trackColor = new Color(255, 240, 245);
+            }
+        });
         codePanel.add(codeScroll, BorderLayout.CENTER);
 
         // Right: result / diagnostics / program output panel
         JPanel resultPanel = new JPanel(new BorderLayout());
         resultPanel.setBorder(new TitledBorder(
-            BorderFactory.createLineBorder(new Color(200, 200, 200), 1),
+            BorderFactory.createLineBorder(new Color(255, 182, 193), 2),
             "Output & Results",
             TitledBorder.LEFT,
             TitledBorder.TOP,
             new Font(Font.SANS_SERIF, Font.BOLD, 13),
-            new Color(60, 60, 60)
+            new Color(199, 21, 133)
         ));
-        resultPanel.setBackground(Color.WHITE);
+        resultPanel.setBackground(new Color(255, 250, 250));
 
         JTextArea resultArea = new JTextArea();
         resultArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
@@ -94,12 +127,26 @@ public class CompilerGuiMain {
         resultArea.setLineWrap(true);
         resultArea.setWrapStyleWord(true);
         resultArea.setBorder(new EmptyBorder(8, 8, 8, 8));
-        resultArea.setBackground(new Color(250, 250, 250));
-        resultArea.setForeground(new Color(40, 40, 40));
+        resultArea.setBackground(new Color(255, 248, 250));
+        resultArea.setForeground(new Color(50, 50, 50));
 
         JScrollPane resultScroll = new JScrollPane(resultArea);
         resultScroll.setBorder(BorderFactory.createEmptyBorder());
-        resultScroll.setBackground(Color.WHITE);
+        resultScroll.setBackground(new Color(255, 250, 250));
+        resultScroll.getVerticalScrollBar().setUI(new javax.swing.plaf.basic.BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = new Color(255, 182, 193);
+                this.trackColor = new Color(255, 240, 245);
+            }
+        });
+        resultScroll.getHorizontalScrollBar().setUI(new javax.swing.plaf.basic.BasicScrollBarUI() {
+            @Override
+            protected void configureScrollBarColors() {
+                this.thumbColor = new Color(255, 182, 193);
+                this.trackColor = new Color(255, 240, 245);
+            }
+        });
         resultPanel.add(resultScroll, BorderLayout.CENTER);
 
         JSplitPane splitPane = new JSplitPane(
@@ -110,23 +157,26 @@ public class CompilerGuiMain {
         splitPane.setResizeWeight(0.55); // ~55% code, 45% result
         splitPane.setDividerSize(8);
         splitPane.setBorder(BorderFactory.createEmptyBorder(5, 0, 0, 0));
-        splitPane.setBackground(new Color(245, 245, 245));
+        splitPane.setBackground(new Color(255, 240, 245));
 
         // Toolbar with buttons
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         toolbar.setBorder(new EmptyBorder(5, 5, 5, 5));
-        toolbar.setBackground(new Color(245, 245, 245));
+        toolbar.setBackground(new Color(255, 240, 245));
 
         JButton compileButton = new JButton("▶ Compile & Run");
-        compileButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
-        compileButton.setPreferredSize(new Dimension(150, 35));
-        compileButton.setBackground(new Color(0, 120, 215));
+        compileButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
+        compileButton.setPreferredSize(new Dimension(160, 38));
+        // Use a darker, more vibrant pink for better visibility
+        compileButton.setBackground(new Color(199, 21, 133));
         compileButton.setForeground(Color.WHITE);
         compileButton.setFocusPainted(false);
-        compileButton.setBorderPainted(true);
+        compileButton.setBorderPainted(false);
+        compileButton.setOpaque(true);
+        compileButton.setContentAreaFilled(true);
         compileButton.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(0, 100, 180), 1),
-            BorderFactory.createEmptyBorder(5, 15, 5, 15)
+            BorderFactory.createLineBorder(new Color(139, 0, 139), 2),
+            BorderFactory.createEmptyBorder(6, 18, 6, 18)
         ));
         compileButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         compileButton.setToolTipText("Compile the source code and run it");
@@ -134,41 +184,57 @@ public class CompilerGuiMain {
         JButton clearButton = new JButton("Clear");
         clearButton.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
         clearButton.setPreferredSize(new Dimension(100, 35));
-        clearButton.setBackground(new Color(240, 240, 240));
-        clearButton.setForeground(new Color(60, 60, 60));
+        clearButton.setBackground(new Color(255, 240, 245));
+        clearButton.setForeground(new Color(199, 21, 133));
         clearButton.setFocusPainted(false);
         clearButton.setBorderPainted(true);
-        clearButton.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(200, 200, 200), 1),
-            BorderFactory.createEmptyBorder(5, 15, 5, 15)
-        ));
+        clearButton.setOpaque(true);
+        clearButton.setContentAreaFilled(true);
+        clearButton.setBorder(new EmptyBorder(5, 15, 5, 15));
         clearButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         clearButton.setToolTipText("Clear both code and output areas");
 
         // Add hover effects
         compileButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                compileButton.setBackground(new Color(0, 100, 180));
+                compileButton.setBackground(new Color(219, 39, 119));
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                compileButton.setBackground(new Color(0, 120, 215));
+                compileButton.setBackground(new Color(199, 21, 133));
+            }
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                compileButton.setBackground(new Color(139, 0, 139));
+            }
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                compileButton.setBackground(new Color(199, 21, 133));
             }
         });
 
         clearButton.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                clearButton.setBackground(new Color(220, 220, 220));
+                clearButton.setBackground(new Color(255, 228, 225));
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                clearButton.setBackground(new Color(240, 240, 240));
+                clearButton.setBackground(new Color(255, 240, 245));
+            }
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                clearButton.setBackground(new Color(255, 192, 203));
+            }
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                clearButton.setBackground(new Color(255, 240, 245));
             }
         });
 
         toolbar.add(compileButton);
         toolbar.add(clearButton);
 
-        mainPanel.add(toolbar, BorderLayout.NORTH);
-        mainPanel.add(splitPane, BorderLayout.CENTER);
+        // Create a container for toolbar and split pane
+        JPanel contentPanel = new JPanel(new BorderLayout());
+        contentPanel.setBackground(new Color(255, 240, 245));
+        contentPanel.add(toolbar, BorderLayout.NORTH);
+        contentPanel.add(splitPane, BorderLayout.CENTER);
+        
+        mainPanel.add(contentPanel, BorderLayout.CENTER);
 
         frame.setContentPane(mainPanel);
 
